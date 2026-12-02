@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GONI DA DHABA | Authentic Punjabi & Gavran Cuisine | Mumbai-Goa Highway, Panvel</title>
+  <meta name="description" content="Experience the legendary Goni Da Dhaba on the Mumbai-Goa Highway, Palaspa Panvel. Authentic Punjabi curries, coastal Agari seafood, smoky tandoors, and live highway vibes. Rated 4.5★ with 7,000+ reviews.">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥘</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dhaba: {
+              gold: '#F59E0B',
+              amber: '#D97706',
+              lightgold: '#FDE68A',
+              flame: '#EF4444',
+              tandoor: '#DC2626',
+              dark: '#08090C',
+              card: '#12141A',
+              surface: '#1A1D24',
+              border: 'rgba(245, 158, 11, 0.25)',
+              emerald: '#10B981',
+            }
+          },
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'serif'],
+            playfair: ['"Playfair Display"', 'serif'],
+            outfit: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-dhaba-dark text-stone-200 font-sans selection:bg-dhaba-gold selection:text-black overflow-x-hidden antialiased relative">
+
+  <!-- GLOBAL HIGHWAY SCROLL PROGRESS BAR -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- AMBIENT RISING EMBERS PARTICLES CANVAS -->
+  <canvas id="dhaba-bg-embers"></canvas>
+
+  <!-- CONFETTI CELEBRATION CANVAS -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- FLOATING BACK TO TOP BUTTON -->
+  <button id="back-to-top-btn" aria-label="Back to top of highway" title="Back to Top">
+    <i data-lucide="flame" class="w-5 h-5 fill-black"></i>
+  </button>
+
+  <!-- TOP HIGHWAY STATUS BAR -->
+  <aside aria-label="Highway announcement and hours" class="highway-banner border-b border-amber-500/20 bg-gradient-to-r from-amber-950/40 via-stone-900 to-amber-950/40 px-4 py-2 text-xs md:text-sm font-medium relative z-30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          OPEN NOW • TILL 1:00 AM
+        </span>
+        <span class="hidden sm:inline-block text-stone-400">|</span>
+        <span class="hidden sm:flex items-center gap-1.5 text-stone-300">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-dhaba-gold"></i>
+          1, Mumbai-Goa Hwy, Palaspa Phata, Panvel
+        </span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-1.5 text-amber-300 font-semibold">
+          <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>
+          <span>4.5</span>
+          <span class="text-stone-400 font-normal">(7,026+ Google Reviews)</span>
+        </div>
+        <a href="tel:09967984804" class="hidden md:flex items-center gap-1.5 text-stone-200 hover:text-dhaba-gold transition-colors font-medium">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-dhaba-gold"></i>
+          <span>+91 99679 84804</span>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN NAVIGATION -->
+  <header class="sticky top-0 z-50 backdrop-blur-xl bg-dhaba-dark/85 border-b border-white/5 transition-all duration-300" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-red-600 p-0.5 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+            <div class="w-full h-full bg-dhaba-dark rounded-[10px] flex items-center justify-center">
+              <span class="text-xl">🔥</span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-cinzel text-xl sm:text-2xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-100">
+              GONI DA DHABA
+            </span>
+            <span class="text-[10px] tracking-[0.25em] text-amber-500/90 font-medium uppercase -mt-1">
+              PANVEL • HIGHWAY CUISINE
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#hero" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors active-nav">Home</a>
+          <a href="#experience" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors">Our Story</a>
+          <a href="#hero-3d-wrap" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> 3D Stage
+          </a>
+          <a href="#menu" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors">Royal Menu</a>
+          <a href="#vibe" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors">Highway Vibe</a>
+          <a href="#reviews" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors">Reviews</a>
+          <a href="#location" class="nav-link text-sm font-medium text-stone-300 hover:text-dhaba-gold transition-colors">Find Us</a>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="flex items-center gap-3">
+          <!-- Audio Vibe Button -->
+          <button id="audio-toggle-btn" title="Toggle Dhaba Night Ambience (Sound)" class="p-2.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition-all">
+            <i data-lucide="volume-2" id="audio-icon" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Pre-order / Cart Button -->
+          <button id="cart-drawer-btn" class="relative p-2.5 rounded-full border border-amber-500/30 bg-stone-900 text-stone-200 hover:text-dhaba-gold transition-all">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span id="cart-count-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center hidden">0</span>
+          </button>
+
+          <!-- Book Table CTA -->
+          <a href="#reservation" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/25 hover:from-amber-400 hover:to-amber-500 hover:shadow-amber-500/40 hover:scale-[1.02] active:scale-95 transition-all">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Reserve Table</span>
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="lg:hidden p-2 rounded-lg text-stone-300 hover:text-white border border-stone-800 bg-stone-900/60">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Navigation -->
+    <div id="mobile-nav" class="hidden lg:hidden border-b border-amber-500/20 bg-stone-950/95 px-6 py-6 backdrop-blur-2xl">
+      <div class="flex flex-col gap-4 text-base">
+        <a href="#hero" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">Home</a>
+        <a href="#experience" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">The Goni Story</a>
+        <a href="#hero-3d-wrap" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1 flex items-center gap-2">
+          <i data-lucide="box" class="w-4 h-4 text-amber-400"></i> Interactive 3D Culinary Model
+        </a>
+        <a href="#menu" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">Highway Signature Menu</a>
+        <a href="#vibe" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">Live Music & Events</a>
+        <a href="#reviews" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">7,000+ Reviews</a>
+        <a href="#location" class="mobile-link text-stone-200 hover:text-dhaba-gold py-1">Location & Directions</a>
+        <div class="pt-4 flex flex-col gap-3">
+          <a href="#reservation" class="mobile-link w-full py-3 rounded-xl text-center font-bold bg-amber-500 text-black">
+            Book Table Online
+          </a>
+          <a href="tel:09967984804" class="w-full py-3 rounded-xl text-center font-semibold border border-amber-500/40 text-amber-400 flex items-center justify-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4"></i> Call +91 99679 84804
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH 3D WEBGL STAGE -->
+  <section id="hero" class="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-8 pb-16 lg:py-20">
+    <!-- Atmospheric Ambient Animated Glows -->
+    <div class="hero-orb-1 absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[550px] bg-gradient-to-tr from-amber-600/20 via-red-600/12 to-transparent blur-[120px] pointer-events-none rounded-full"></div>
+    <div class="hero-orb-2 absolute bottom-10 left-10 w-96 h-96 bg-amber-500/15 blur-[100px] pointer-events-none rounded-full"></div>
+    <div class="hero-orb-2 absolute top-12 right-12 w-80 h-80 bg-red-600/10 blur-[100px] pointer-events-none rounded-full"></div>
+
+    <!-- Highway Traffic Speed Light Streaks -->
+    <div class="absolute inset-x-0 bottom-24 h-16 overflow-hidden pointer-events-none opacity-45">
+      <div class="highway-light-stream highway-stream-forward bottom-8"></div>
+      <div class="highway-light-stream highway-stream-forward-2 bottom-3"></div>
+      <div class="highway-light-stream highway-stream-reverse bottom-12"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left Hero Text Content (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left space-y-6">
+          
+          <!-- Highway Badge -->
+          <div class="hero-enter-badge inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs sm:text-sm font-semibold tracking-wide backdrop-blur-md shadow-inner shadow-amber-500/20 animate-float">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </span>
+            <span>📍 MUMBAI - GOA HIGHWAY • PALASPA PHATA, PANVEL</span>
+          </div>
+
+          <!-- Main Title -->
+          <div class="space-y-3">
+            <h1 class="text-4xl sm:text-6xl xl:text-7xl font-extrabold font-cinzel leading-[1.08] tracking-tight">
+              <span class="hero-enter-title-1 block text-stone-100">GONI DA</span>
+              <span class="hero-enter-title-2 block shimmer-headline hero-title-dhaba drop-shadow-sm">
+                DHABA
+              </span>
+            </h1>
+            <p class="hero-enter-subtitle font-playfair italic text-xl sm:text-2xl text-amber-200/90 font-semibold tracking-wide">
+              "Where India's Flavors Hit the Highway!"
+            </p>
+
+            <!-- Dynamic Live Highway Specialty Ticker -->
+            <div class="hero-enter-ticker inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-stone-900/90 border border-amber-500/30 text-xs sm:text-sm font-medium backdrop-blur-md shadow-lg shadow-black/40">
+              <span class="inline-flex items-center gap-1.5 text-amber-400 font-bold text-[11px] tracking-wider uppercase">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Specialty:</span>
+              </span>
+              <span id="hero-ticker-text" class="ticker-text text-stone-200 font-semibold transition-all">Authentic Punjabi Dum Handis</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="hero-enter-desc text-stone-300 text-base sm:text-lg max-w-xl leading-relaxed">
+            Experience the soulful confluence of authentic Punjabi royal handis, rustic Gavran curries, sizzling charcoal tandoors, and legendary coastal Agari seafood. Set in a vibrant highway garden oasis with live acoustic music.
+          </p>
+
+          <!-- Reviews Trust Badges -->
+          <div class="hero-enter-trust flex flex-wrap items-center gap-4 py-2">
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-stone-900/90 border border-stone-800 shadow-md hover:border-amber-500/40 transition-all hover:scale-105 group">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="flex items-center gap-1 text-amber-400 text-sm font-bold">
+                  <span>4.5</span>
+                  <div class="star-cascading stars-lit text-xs">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                </div>
+                <p class="text-xs text-stone-400">7,026+ Google Reviews</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-stone-900/90 border border-stone-800 shadow-md hover:border-red-500/40 transition-all hover:scale-105 group">
+              <div class="w-9 h-9 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform">
+                <i data-lucide="flame" class="w-5 h-5 animate-pulse"></i>
+              </div>
+              <div>
+                <span class="text-xs font-bold text-stone-200">Late Night Highway Icon</span>
+                <p class="text-xs text-stone-400">Open Daily Till 1:00 AM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTAs -->
+          <div class="hero-enter-cta flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+            <a href="#reservation" class="hero-cta-halo btn-sheen w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl text-base font-bold bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-stone-950 shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.03] active:scale-95 transition-all">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+              <span>Book A Highway Table</span>
+            </a>
+
+            <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl text-base font-semibold border border-amber-500/40 bg-stone-900/80 text-stone-200 hover:border-amber-400 hover:text-amber-300 hover:bg-stone-800 hover:scale-[1.02] active:scale-95 transition-all">
+              <i data-lucide="book-open" class="w-5 h-5 text-amber-400"></i>
+              <span>View Full Menu</span>
+            </a>
+
+            <a href="https://maps.google.com/?q=GONI+DA+DHABA+Palaspa+Panvel" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-stone-400 hover:text-amber-400 transition-colors pt-1">
+              <i data-lucide="navigation" class="w-3.5 h-3.5 text-amber-500 animate-bounce"></i>
+              <span>Direct Google Maps Navigation</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right 3D Interactive Culinary Canvas (5 cols) -->
+        <div id="hero-3d-wrap" class="hero-enter-3d lg:col-span-5 relative flex flex-col items-center">
+          
+          <!-- Floating Culinary Badge 1 (Top-Right) -->
+          <div class="hero-float-badge hero-float-badge-1 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900/90 border border-amber-500/40 backdrop-blur-xl shadow-xl shadow-amber-950/40">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span class="text-xs font-bold text-amber-300">🔥 100% Charcoal Tandoor</span>
+          </div>
+
+          <!-- Floating Culinary Badge 2 (Bottom-Left) -->
+          <div class="hero-float-badge hero-float-badge-2 hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-900/90 border border-amber-500/40 backdrop-blur-xl shadow-xl shadow-amber-950/40">
+            <span class="text-amber-400 text-xs">⭐</span>
+            <span class="text-xs font-bold text-stone-200">7,026+ Highway Reviews</span>
+          </div>
+
+          <!-- 3D Canvas Container Card -->
+          <div id="hero-3d-card" class="hero-3d-card-interactive relative w-full aspect-square max-w-[500px] lg:max-w-none rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-b from-stone-900/80 via-stone-950/90 to-black/95 shadow-2xl shadow-amber-950/60 backdrop-blur-xl group canvas-frame-animated">
+            
+            <!-- Live WebGL Canvas -->
+            <canvas id="hero-webgl-canvas" class="w-full h-full cursor-grab active:cursor-grabbing block"></canvas>
+
+            <!-- 3D Interactive UI Overlay -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-amber-500/30 text-[11px] font-semibold text-amber-300 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                <span>INTERACTIVE 3D TANDOOR</span>
+              </span>
+
+              <div class="pointer-events-auto flex items-center gap-1 bg-black/70 backdrop-blur-md rounded-full p-1 border border-white/10 text-xs">
+                <button id="scene-btn-handi" class="px-2.5 py-1 rounded-full bg-amber-500 text-black font-bold transition-all text-[11px]" title="Royal Brass Handi">Handi</button>
+                <button id="scene-btn-skewer" class="px-2.5 py-1 rounded-full text-stone-300 hover:text-white transition-all text-[11px]" title="Tandoori Charcoal Skewers">Skewer</button>
+                <button id="scene-btn-spices" class="px-2.5 py-1 rounded-full text-stone-300 hover:text-white transition-all text-[11px]" title="Highway Spice Galaxy">Spices</button>
+              </div>
+            </div>
+
+            <!-- Drag Instruction Banner -->
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none text-xs text-stone-400 px-3 py-2 rounded-xl bg-black/70 border border-white/10 backdrop-blur-md">
+              <span class="flex items-center gap-1.5 text-stone-300">
+                <i data-lucide="move-3d" class="w-4 h-4 text-amber-400 animate-pulse"></i>
+                <span>Drag to Rotate 360° • Scroll to Zoom</span>
+              </span>
+              <button id="reset-cam-btn" class="pointer-events-auto text-amber-400 hover:text-amber-300 text-[11px] font-semibold underline">
+                Reset View
+              </button>
+            </div>
+
+            <!-- Lighting Mode Control -->
+            <div class="absolute bottom-16 right-4 pointer-events-auto flex flex-col gap-1.5">
+              <button id="light-mode-toggle" class="p-2 rounded-xl bg-stone-900/90 border border-amber-500/30 text-amber-400 hover:bg-amber-500 hover:text-black transition-all shadow-lg active:scale-90" title="Switch 3D Lighting Mood (Sunset / Night / Embers)">
+                <i data-lucide="sun-medium" id="light-icon" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- 3D Feature Pill Tags Below Canvas -->
+          <div class="hero-enter-pills grid grid-cols-3 gap-2 w-full mt-4 text-center">
+            <div class="p-2.5 rounded-xl bg-stone-900/60 border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1">
+              <span class="text-xs text-amber-400 block font-bold">100% Charcoal</span>
+              <span class="text-[10px] text-stone-400">Live Smoky Tandoor</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-stone-900/60 border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1">
+              <span class="text-xs text-amber-400 block font-bold">Gavran Spices</span>
+              <span class="text-[10px] text-stone-400">Coastal Agari Masalas</span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-stone-900/60 border border-white/5 hover:border-amber-500/30 transition-all hover:-translate-y-1">
+              <span class="text-xs text-amber-400 block font-bold">Highway Vibes</span>
+              <span class="text-[10px] text-stone-400">Outdoor & Live Music</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <a href="#experience" class="hero-enter-scroll absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-stone-400 hover:text-amber-400 transition-colors text-xs font-medium">
+      <span>EXPLORE HIGHWAY HERITAGE</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce text-amber-500"></i>
+    </a>
+  </section>
+
+  <!-- QUICK STATS RIBBON -->
+  <section class="border-y border-amber-500/20 bg-gradient-to-r from-stone-950 via-amber-950/20 to-stone-950 py-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        
+        <div class="space-y-1 reveal-init" style="transition-delay: 50ms;">
+          <p class="stat-counter stat-counter-glow text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200 font-cinzel" data-target="4.5" data-suffix=" ★" data-decimals="1">0.0 ★</p>
+          <p class="text-xs sm:text-sm font-semibold text-stone-200">7,026+ Google Reviews</p>
+          <p class="text-[11px] text-stone-400">Top-rated Highway Dhaba</p>
+        </div>
+
+        <div class="space-y-1 reveal-init" style="transition-delay: 150ms;">
+          <p class="stat-counter stat-counter-glow text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200 font-cinzel" data-target="15" data-suffix="K+">0K+</p>
+          <p class="text-xs sm:text-sm font-semibold text-stone-200">Instagram Community</p>
+          <p class="text-[11px] text-stone-400">@goni.da.dhaba viral reels</p>
+        </div>
+
+        <div class="space-y-1 reveal-init" style="transition-delay: 250ms;">
+          <p class="stat-counter stat-counter-glow text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200 font-cinzel" data-target="120" data-suffix="+">0+</p>
+          <p class="text-xs sm:text-sm font-semibold text-stone-200">Authentic Highway Dishes</p>
+          <p class="text-[11px] text-stone-400">Punjabi • Gavran • Seafood</p>
+        </div>
+
+        <div class="space-y-1 reveal-init" style="transition-delay: 350ms;">
+          <p class="stat-counter stat-counter-glow text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-amber-200 font-cinzel" data-target="1" data-prefix="Till " data-suffix=":00 AM">Till 12:00 AM</p>
+          <p class="text-xs sm:text-sm font-semibold text-stone-200">Late Night Highway Feast</p>
+          <p class="text-[11px] text-stone-400">Open 7 Days A Week</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- THE STORY & EXPERIENCE SECTION -->
+  <section id="experience" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal-init">
+        <span class="text-xs font-bold tracking-[0.2em] text-amber-500 uppercase">THE HIGHWAY LEGEND</span>
+        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-stone-100">
+          Where Tradition Meets The Highway
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-amber-500 to-red-500 mx-auto rounded-full"></div>
+        <p class="text-stone-300 text-base sm:text-lg leading-relaxed">
+          Situated at the historic Palaspa Phata crossroads on the Mumbai-Goa Highway, <strong class="text-amber-400">Goni Da Dhaba</strong> brings you the spirited soul of Punjab combined with the bold coastal spices of Maharashtra’s Konkan heartland.
+        </p>
+      </div>
+
+      <!-- 4 Pillars Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Card 1 -->
+        <div class="experience-card spotlight-card reveal-init p-6 rounded-3xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden group" style="transition-delay: 0ms;">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+            <i data-lucide="flame" class="w-7 h-7 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-bold font-cinzel text-stone-100 mb-2">Punjabi Tandoor & Kebabs</h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Slow-cooked over natural wood charcoal tandoors. From the legendary silky <span class="text-amber-300">Murgh Kakori Kebab</span> to crisp buttered naan and smoked tandoori chicken.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-amber-400 font-semibold">
+            <span>Specialty Charcoal</span>
+            <span>Chef's Pride</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="experience-card spotlight-card reveal-init p-6 rounded-3xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden group" style="transition-delay: 120ms;">
+          <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+            <i data-lucide="fish" class="w-7 h-7 text-red-400"></i>
+          </div>
+          <h3 class="text-xl font-bold font-cinzel text-stone-100 mb-2">Gavran & Agari Seafood</h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Authentic coastal Maharashtra heritage dishes: <span class="text-red-300">Agari Seafood Boil</span>, crispy Surmai Rava fry, Kolambi Masala, and village-style Gavran Chicken Sukka.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-red-400 font-semibold">
+            <span>Fresh Catch Daily</span>
+            <span>Konkan Spices</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="experience-card spotlight-card reveal-init p-6 rounded-3xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden group" style="transition-delay: 240ms;">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+            <i data-lucide="music-2" class="w-7 h-7 text-emerald-400"></i>
+          </div>
+          <h3 class="text-xl font-bold font-cinzel text-stone-100 mb-2">Live Music & Highway Vibe</h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            Unwind under fairy lights with acoustic performers and soulful live Sufi evenings. Open-air gazebos, rustic cabanas, and family dining courtyards.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-emerald-400 font-semibold">
+            <span>Weekend Live Acts</span>
+            <span>Open-Air Dining</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="experience-card spotlight-card reveal-init p-6 rounded-3xl bg-stone-900/60 border border-stone-800 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden group" style="transition-delay: 360ms;">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+            <i data-lucide="sparkles" class="w-7 h-7 text-amber-400"></i>
+          </div>
+          <h3 class="text-xl font-bold font-cinzel text-stone-100 mb-2">Hot Jalebi & Rabdi</h3>
+          <p class="text-stone-400 text-sm leading-relaxed">
+            No journey on the highway is complete without our signature piping hot saffron Jalebis served with rich, slow-simmered chilled Rabdi.
+          </p>
+          <div class="mt-4 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-amber-400 font-semibold">
+            <span>Highway Famous</span>
+            <span>Must Try</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Monsoon Special Highlight Banner -->
+      <div class="mt-12 rounded-3xl p-8 border border-amber-500/30 bg-gradient-to-r from-amber-950/40 via-stone-900 to-amber-950/40 flex flex-col md:flex-row items-center justify-between gap-6 reveal-init">
+        <div class="space-y-2 text-center md:text-left">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold border border-blue-500/30 animate-pulse">
+            <i data-lucide="cloud-rain" class="w-3.5 h-3.5 animate-bounce"></i> Monsoon & Gatari Special Feasts
+          </span>
+          <h4 class="text-2xl font-cinzel font-bold text-white">Rainy Drives & Sizzling Claypots</h4>
+          <p class="text-stone-300 text-sm max-w-xl">
+            As featured by Kokanheartedgirl and Kranti Redkar — stop by for steaming hot piping bhakri, gavran chicken rassa, and hot jalebis while listening to the monsoon rains drumming on our wooden pavilions.
+          </p>
+        </div>
+        <a href="#menu" class="btn-sheen px-6 py-3.5 rounded-xl font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-all shrink-0 hover:scale-105 active:scale-95 shadow-lg shadow-amber-500/20">
+          Explore Monsoon Specials →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SIGNATURE MENU -->
+  <section id="menu" class="py-24 bg-stone-950/70 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-init">
+        <div class="space-y-3">
+          <span class="text-xs font-bold tracking-[0.2em] text-amber-500 uppercase">CURATED CULINARY SELECTION</span>
+          <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-stone-100">
+            Goni Da Dhaba Menu
+          </h2>
+          <p class="text-stone-400 text-sm sm:text-base max-w-xl">
+            Every dish is prepared using slow-simmered hand-ground masalas, premium ingredients, and time-honored highway recipes.
+          </p>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-80">
+          <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="menu-search-input" placeholder="Search dish (e.g. Kakori, Jalebi, Biryani)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-stone-900 border border-stone-800 text-sm text-stone-200 placeholder-stone-500 focus:outline-none focus:border-amber-500 transition-colors">
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-2.5 pb-6 border-b border-white/5 mb-8 overflow-x-auto reveal-init" id="menu-category-tabs">
+        <button data-cat="all" class="menu-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">All Specialties</button>
+        <button data-cat="tandoor" class="menu-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Tandoor & Starters</button>
+        <button data-cat="gavran-seafood" class="menu-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Gavran & Agari Seafood</button>
+        <button data-cat="punjabi" class="menu-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Punjabi Curries</button>
+        <button data-cat="biryani" class="menu-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Biryani & Breads</button>
+        <button data-cat="dessert" class="menu-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all">Desserts & Rabdi</button>
+      </div>
+
+      <!-- Dietary quick toggles -->
+      <div class="flex items-center justify-between text-xs text-stone-400 mb-8">
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="veg-only-toggle" class="rounded bg-stone-800 border-stone-700 text-amber-500 focus:ring-0">
+            <span class="text-stone-300 font-medium">🌱 Veg Only</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="chef-pick-toggle" class="rounded bg-stone-800 border-stone-700 text-amber-500 focus:ring-0">
+            <span class="text-stone-300 font-medium">⭐ Chef's Recommendation</span>
+          </label>
+        </div>
+        <span id="dish-count-label" class="text-amber-400/80 font-medium">Showing all dishes</span>
+      </div>
+
+      <!-- Dish Cards Grid -->
+      <div id="dishes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically by JavaScript -->
+      </div>
+
+      <!-- Direct Zomato Link Banner -->
+      <div class="mt-14 p-6 rounded-2xl bg-stone-900 border border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4 reveal-init">
+        <div class="flex items-center gap-4 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-xl bg-red-600/20 text-red-500 flex items-center justify-center font-bold text-xl">
+            Z
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Order Online via Zomato or District</h4>
+            <p class="text-xs text-stone-400">Enjoy highway flavors delivered to Panvel, Kharghar & Navi Mumbai</p>
+          </div>
+        </div>
+        <a href="https://www.zomato.com/mumbai/goni-da-dhaba-old-panvel-navi-mumbai" target="_blank" rel="noopener noreferrer" class="btn-sheen px-5 py-2.5 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white transition-all flex items-center gap-2 hover:scale-105 active:scale-95 shadow-md shadow-red-600/30">
+          <span>Order on Zomato</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HIGHWAY AMBIANCE, LIVE MUSIC & CELEBRITY MOMENTS -->
+  <section id="vibe" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal-init">
+        <span class="text-xs font-bold tracking-[0.2em] text-amber-500 uppercase">VIBRANT HIGHWAY ATMOSPHERE</span>
+        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-stone-100">
+          The Sights, Sounds & Live Events
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-amber-500 to-red-500 mx-auto rounded-full"></div>
+        <p class="text-stone-300 text-sm sm:text-base">
+          From soulful Sufi live singers on cool weekend nights to family highway roadtrips, Goni Da Dhaba is the favorite gathering hub for food lovers.
+        </p>
+      </div>
+
+      <!-- Ambiance Showcase Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Feature 1: Live Music Evenings -->
+        <div class="spotlight-card reveal-init relative rounded-3xl overflow-hidden bg-stone-900 border border-stone-800 p-8 flex flex-col justify-between min-h-[360px] group hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 0ms;">
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/70 to-transparent z-10"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/20 via-transparent to-transparent"></div>
+          
+          <div class="relative z-20 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              WEEKEND SPECIAL
+            </span>
+            <div class="sound-equalizer" id="live-music-eq" title="Live Highway Music Soundwave">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+
+          <div class="relative z-20 space-y-2">
+            <div class="flex items-center gap-2 text-amber-400">
+              <i data-lucide="music" class="w-5 h-5"></i>
+              <span class="text-xs font-semibold tracking-wider uppercase">Live Ghazal & Sufi</span>
+            </div>
+            <h3 class="text-2xl font-cinzel font-bold text-white group-hover:text-amber-400 transition-colors">Live Acoustic & Sufi Nights</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">
+              Every weekend, talented vocalists and percussionists take the stage, filling the highway night air with heartfelt melodies.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2: Highway Outdoor Gazebos -->
+        <div class="spotlight-card reveal-init relative rounded-3xl overflow-hidden bg-stone-900 border border-stone-800 p-8 flex flex-col justify-between min-h-[360px] group hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 150ms;">
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/70 to-transparent z-10"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-500/20 via-transparent to-transparent"></div>
+
+          <div class="relative z-20 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              PRIVATE DINING
+            </span>
+            <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1 animate-pulse">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Gazebo Oasis
+            </span>
+          </div>
+
+          <div class="relative z-20 space-y-2">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <i data-lucide="tent" class="w-5 h-5"></i>
+              <span class="text-xs font-semibold tracking-wider uppercase">Open-Air & AC Rooms</span>
+            </div>
+            <h3 class="text-2xl font-cinzel font-bold text-white group-hover:text-emerald-400 transition-colors">Family Gazebos & Cabanas</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">
+              Enjoy your meals in secluded garden gazebos, spacious open-air verandas, or fully air-conditioned family dining chambers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3: Viral Highway Food Stops -->
+        <div class="spotlight-card reveal-init relative rounded-3xl overflow-hidden bg-stone-900 border border-stone-800 p-8 flex flex-col justify-between min-h-[360px] group hover:border-red-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 300ms;">
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/70 to-transparent z-10"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-500/20 via-transparent to-transparent"></div>
+
+          <div class="relative z-20 flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-red-500/20 text-red-300 border border-red-500/30">
+              INSTAGRAM FAMOUS
+            </span>
+            <span class="text-xs font-bold text-pink-400 flex items-center gap-1 animate-bounce">
+              ❤️ 15K+
+            </span>
+          </div>
+
+          <div class="relative z-20 space-y-2">
+            <div class="flex items-center gap-2 text-red-400">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+              <span class="text-xs font-semibold tracking-wider uppercase">15,000+ Followers</span>
+            </div>
+            <h3 class="text-2xl font-cinzel font-bold text-white group-hover:text-red-400 transition-colors">Loved by Celebs & Influencers</h3>
+            <p class="text-xs text-stone-300 leading-relaxed">
+              From Kranti Redkar Wankhede to famous food vloggers, discover why our Agari seafood boils and tandoor platters blow up on social media.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Social handles & video reel references -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-stone-400 reveal-init">
+        <a href="https://www.instagram.com/goni.da.dhaba/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-amber-400 transition-colors hover:scale-105">
+          <i data-lucide="instagram" class="w-4 h-4 text-pink-500"></i>
+          <span>Instagram: @goni.da.dhaba</span>
+        </a>
+        <span>•</span>
+        <a href="https://www.instagram.com/goni.events/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-amber-400 transition-colors hover:scale-105">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+          <span>Events: @goni.events</span>
+        </a>
+        <span>•</span>
+        <span class="inline-flex items-center gap-1.5">
+          <i data-lucide="music" class="w-4 h-4 text-emerald-400"></i>
+          <span>Live Music: Fri, Sat & Sun Evenings</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS & TESTIMONIALS -->
+  <section id="reviews" class="py-24 bg-stone-950/80 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal-init">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold animate-pulse">
+          <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+          <span>OVER 7,026 VERIFIED GOOGLE REVIEWS</span>
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-stone-100">
+          What Diners Say
+        </h2>
+        <p class="text-stone-300 text-sm sm:text-base">
+          Real feedback from travelers, local foodies, and families dining on the Mumbai-Goa Highway.
+        </p>
+      </div>
+
+      <!-- Testimonial Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Review 1 -->
+        <div class="review-card spotlight-card reveal-init p-8 rounded-3xl bg-stone-900/70 border border-stone-800 flex flex-col justify-between space-y-6 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 0ms;">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="star-cascading text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="text-[11px] text-stone-500 font-medium">Google Review</span>
+            </div>
+            <p class="text-stone-200 text-sm leading-relaxed italic">
+              "Awesome Atmosphere, Tasty food & Excellent service by staff Mr Rakesh. The live music creates an unforgettable vibe while driving towards Goa!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+            <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-sm shadow-md shadow-amber-500/20">
+              RK
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Rahul K.</p>
+              <p class="text-xs text-stone-400">Highway Traveler • Mumbai</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card spotlight-card reveal-init p-8 rounded-3xl bg-stone-900/70 border border-stone-800 flex flex-col justify-between space-y-6 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 150ms;">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="star-cascading text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="text-[11px] text-stone-500 font-medium">Google Review</span>
+            </div>
+            <p class="text-stone-200 text-sm leading-relaxed italic">
+              "You get best quality and quantity of veg - non veg - seafood at single place. The Agari Seafood boil and hot Jalebi with chilled Rabdi are out of this world!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center text-sm shadow-md shadow-emerald-500/20">
+              PS
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Pooja Sawant</p>
+              <p class="text-xs text-stone-400">Food Connoisseur • Navi Mumbai</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card spotlight-card reveal-init p-8 rounded-3xl bg-stone-900/70 border border-stone-800 flex flex-col justify-between space-y-6 hover:border-amber-500/40 transition-all duration-300 hover:-translate-y-2" style="transition-delay: 300ms;">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="star-cascading text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="text-[11px] text-stone-500 font-medium">Google Review</span>
+            </div>
+            <p class="text-stone-200 text-sm leading-relaxed italic">
+              "Murgh Kakori Kebab melted in our mouth. The GDD special chicken paired with garlic butter naan was exceptional. Polite and attentive staff!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/5">
+            <div class="w-10 h-10 rounded-full bg-red-500/20 text-red-400 font-bold flex items-center justify-center text-sm shadow-md shadow-red-500/20">
+              AM
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Amit Mane</p>
+              <p class="text-xs text-stone-400">Family Roadtrip • Pune</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Google Review Button CTA -->
+      <div class="mt-12 text-center">
+        <a href="https://www.google.com/search?q=GONI+DA+DHABA+reviews" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors border-b border-amber-400/40 pb-1">
+          <span>Read all 7,026+ reviews on Google</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TABLE RESERVATION & PRE-ORDER -->
+  <section id="reservation" class="py-24 relative overflow-hidden">
+    <!-- Ambient Light -->
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-amber-600/10 blur-[140px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Details (5 cols) -->
+        <div class="lg:col-span-5 space-y-6 reveal-left">
+          <span class="text-xs font-bold tracking-[0.2em] text-amber-500 uppercase">EXPERIENCE COMFORT</span>
+          <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-white leading-tight">
+            Reserve Your Highway Table
+          </h2>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+            Planning a weekend road trip, family celebration, or late-night feast? Reserve your private gazebo or courtyard table in advance.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-4 p-3 rounded-2xl bg-stone-900/50 border border-white/5 hover:border-amber-500/30 transition-all">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Instant Table Confirmation</h4>
+                <p class="text-xs text-stone-400">Direct confirmation via WhatsApp or phone call.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-3 rounded-2xl bg-stone-900/50 border border-white/5 hover:border-amber-500/30 transition-all">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Groups & Private Dining</h4>
+                <p class="text-xs text-stone-400">Dedicated gazebos and private air-conditioned chambers available.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-3 rounded-2xl bg-stone-900/50 border border-white/5 hover:border-amber-500/30 transition-all">
+              <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Special Occasion Setup</h4>
+                <p class="text-xs text-stone-400">Birthdays, anniversaries, and corporate road trips hosted with special care.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-stone-900 border border-stone-800 flex items-center gap-4 hover:border-amber-500/40 transition-all">
+            <i data-lucide="phone-forwarded" class="w-8 h-8 text-amber-400 animate-pulse"></i>
+            <div>
+              <p class="text-xs text-stone-400">Prefer direct phone booking?</p>
+              <a href="tel:09967984804" class="text-base font-bold text-amber-400 hover:underline">
+                Call +91 99679 84804
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Reservation Form (7 cols) -->
+        <div class="lg:col-span-7 reveal-right">
+          <div class="p-8 sm:p-10 rounded-3xl bg-stone-900/90 border border-amber-500/30 backdrop-blur-xl shadow-2xl shadow-black/80 spotlight-card">
+            <form id="reservation-form" class="space-y-6">
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Full Name -->
+                <div class="space-y-2">
+                  <label for="res-name" class="text-xs font-semibold text-stone-300">Your Full Name *</label>
+                  <input type="text" id="res-name" required placeholder="e.g. Rohan Sharma" class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+
+                <!-- Phone -->
+                <div class="space-y-2">
+                  <label for="res-phone" class="text-xs font-semibold text-stone-300">Mobile Number (WhatsApp) *</label>
+                  <input type="tel" id="res-phone" required placeholder="e.g. +91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <!-- Guests -->
+                <div class="space-y-2">
+                  <label for="res-guests" class="text-xs font-semibold text-stone-300">No. of Guests *</label>
+                  <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 focus:outline-none focus:border-amber-500 transition-colors">
+                    <option value="2 Guests">2 Guests (Couple)</option>
+                    <option value="4 Guests" selected>3 - 4 Guests (Family)</option>
+                    <option value="6 Guests">5 - 6 Guests</option>
+                    <option value="8 Guests">7 - 10 Guests (Large Group)</option>
+                    <option value="15+ Guests">12+ Guests (Party)</option>
+                  </select>
+                </div>
+
+                <!-- Date -->
+                <div class="space-y-2">
+                  <label for="res-date" class="text-xs font-semibold text-stone-300">Date *</label>
+                  <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 focus:outline-none focus:border-amber-500 transition-colors">
+                </div>
+
+                <!-- Time Slot -->
+                <div class="space-y-2">
+                  <label for="res-time" class="text-xs font-semibold text-stone-300">Preferred Time *</label>
+                  <select id="res-time" class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 focus:outline-none focus:border-amber-500 transition-colors">
+                    <option value="12:30 PM">12:30 PM (Lunch)</option>
+                    <option value="02:00 PM">02:00 PM (Late Lunch)</option>
+                    <option value="07:30 PM">07:30 PM (Highway Sunset)</option>
+                    <option value="09:00 PM" selected>09:00 PM (Dinner & Live Music)</option>
+                    <option value="10:30 PM">10:30 PM (Night Vibe)</option>
+                    <option value="11:45 PM">11:45 PM (Midnight Feast)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Seating Preference -->
+              <div class="space-y-2">
+                <label for="res-seating" class="text-xs font-semibold text-stone-300">Seating Preference</label>
+                <select id="res-seating" class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 focus:outline-none focus:border-amber-500 transition-colors">
+                  <option value="Open-Air Garden Gazebo">🌿 Open-Air Highway Garden Gazebo</option>
+                  <option value="Live Music Courtyard">🎵 Near the Live Music Stage</option>
+                  <option value="AC Family Dining Hall">❄️ AC Family Dining Room</option>
+                  <option value="Private Dining Cabana">👑 Private Dining Cabana</option>
+                </select>
+              </div>
+
+              <!-- Special Request Notes -->
+              <div class="space-y-2">
+                <label for="res-notes" class="text-xs font-semibold text-stone-300">Special Notes / Occasion (Optional)</label>
+                <textarea id="res-notes" rows="2" placeholder="e.g. Birthday celebration, traveling from Mumbai to Goa, need high chair for baby..." class="w-full px-4 py-3 rounded-xl bg-stone-950 border border-stone-800 text-sm text-stone-100 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"></textarea>
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="pt-2 flex flex-col sm:flex-row items-center gap-4">
+                <button type="submit" class="btn-sheen w-full sm:flex-1 py-4 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-black shadow-lg shadow-amber-500/25 hover:from-amber-400 hover:to-amber-500 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                  <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                  <span>Confirm Table Reservation</span>
+                </button>
+
+                <button type="button" id="whatsapp-direct-btn" class="btn-sheen w-full sm:w-auto px-6 py-4 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 shadow-md shadow-emerald-600/30">
+                  <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  <span>WhatsApp Booking</span>
+                </button>
+              </div>
+
+              <!-- Form Confirmation Message -->
+              <div id="res-success-message" class="hidden p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-sm text-center">
+                🎉 Table reservation request sent! Our manager Mr. Rakesh will confirm your table shortly.
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION, HIGHWAY ROUTE & DIRECTIONS -->
+  <section id="location" class="py-24 bg-stone-950/90 border-t border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal-init">
+        <span class="text-xs font-bold tracking-[0.2em] text-amber-500 uppercase">HIGHWAY MILESTONE</span>
+        <h2 class="text-3xl sm:text-5xl font-cinzel font-bold text-stone-100">
+          How To Reach Us
+        </h2>
+        <div class="w-20 h-1 bg-gradient-to-r from-amber-500 to-red-500 mx-auto rounded-full"></div>
+        <p class="text-stone-300 text-sm sm:text-base">
+          Conveniently located right off the Mumbai-Goa Highway at Palaspa Phata, Old Panvel — the ultimate pitstop before or after your highway journey.
+        </p>
+      </div>
+
+      <!-- Distance Guide Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        <div class="reveal-init spotlight-card p-5 rounded-2xl bg-stone-900 border border-stone-800 text-center hover:border-amber-500/40 transition-all hover:-translate-y-1.5" style="transition-delay: 0ms;">
+          <span class="text-xs text-amber-400 font-bold block mb-1">Panvel Station</span>
+          <p class="stat-counter stat-counter-glow text-2xl font-bold font-cinzel text-white" data-target="4.8" data-suffix=" km" data-decimals="1">0.0 km</p>
+          <span class="text-[11px] text-stone-400">~10 min drive</span>
+        </div>
+        <div class="reveal-init spotlight-card p-5 rounded-2xl bg-stone-900 border border-stone-800 text-center hover:border-amber-500/40 transition-all hover:-translate-y-1.5" style="transition-delay: 100ms;">
+          <span class="text-xs text-amber-400 font-bold block mb-1">Navi Mumbai / Kharghar</span>
+          <p class="stat-counter stat-counter-glow text-2xl font-bold font-cinzel text-white" data-target="16" data-suffix=" km">0 km</p>
+          <span class="text-[11px] text-stone-400">~22 min drive</span>
+        </div>
+        <div class="reveal-init spotlight-card p-5 rounded-2xl bg-stone-900 border border-stone-800 text-center hover:border-amber-500/40 transition-all hover:-translate-y-1.5" style="transition-delay: 200ms;">
+          <span class="text-xs text-amber-400 font-bold block mb-1">Mumbai (Vashi/Chembur)</span>
+          <p class="stat-counter stat-counter-glow text-2xl font-bold font-cinzel text-white" data-target="38" data-suffix=" km">0 km</p>
+          <span class="text-[11px] text-stone-400">~45 min drive</span>
+        </div>
+        <div class="reveal-init spotlight-card p-5 rounded-2xl bg-stone-900 border border-stone-800 text-center hover:border-amber-500/40 transition-all hover:-translate-y-1.5" style="transition-delay: 300ms;">
+          <span class="text-xs text-amber-400 font-bold block mb-1">Pune Expressway</span>
+          <p class="stat-counter stat-counter-glow text-2xl font-bold font-cinzel text-white" data-target="12" data-suffix=" km">0 km</p>
+          <span class="text-[11px] text-stone-400">Panvel Exit</span>
+        </div>
+      </div>
+
+      <!-- Map & Address Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Address & Contact Info (5 cols) -->
+        <div class="lg:col-span-5 p-8 rounded-3xl bg-stone-900 border border-stone-800 space-y-6 flex flex-col justify-between reveal-left spotlight-card">
+          <div class="space-y-6">
+            <h3 class="text-2xl font-cinzel font-bold text-white">Visit Goni Da Dhaba</h3>
+
+            <!-- Address Item -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-stone-400 uppercase tracking-wider">Address</p>
+                <p class="text-sm font-semibold text-stone-100 mt-1">
+                  1, Mumbai - Goa Hwy, Palaspa Phata, Old Panvel, Kolkhepeth, Maharashtra 410221
+                </p>
+              </div>
+            </div>
+
+            <!-- Phone Item -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-stone-400 uppercase tracking-wider">Phone Number</p>
+                <a href="tel:09967984804" class="text-sm font-bold text-amber-400 hover:underline block mt-1">
+                  099679 84804 / +91 99679 84804
+                </a>
+              </div>
+            </div>
+
+            <!-- Timings Item -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-stone-400 uppercase tracking-wider">Operational Hours</p>
+                <p class="text-sm font-semibold text-emerald-400 mt-1">
+                  Open Everyday • 12:00 Noon – 01:00 AM
+                </p>
+                <p class="text-xs text-stone-500">Popular highway dinner rush: 8:00 PM – 12:30 AM</p>
+              </div>
+            </div>
+
+            <!-- Parking & Facilities -->
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                <i data-lucide="car" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-stone-400 uppercase tracking-wider">Amenities</p>
+                <p class="text-xs text-stone-300 mt-1">
+                  Valet & Ample Free Parking • Outdoor Gazebos • AC Dining • Clean Restrooms • Wheelchair Friendly
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Navigation Link -->
+          <a href="https://maps.google.com/?q=GONI+DA+DHABA+Palaspa+Panvel" target="_blank" rel="noopener noreferrer" class="btn-sheen w-full py-4 rounded-xl text-center font-bold bg-amber-500 hover:bg-amber-400 text-stone-950 transition-all flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 shadow-lg shadow-amber-500/25">
+            <i data-lucide="navigation-2" class="w-5 h-5"></i>
+            <span>Open in Google Maps Navigation</span>
+          </a>
+        </div>
+
+        <!-- Visual Highway Map View Mockup (7 cols) -->
+        <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-stone-800 bg-stone-900 relative min-h-[400px] flex flex-col justify-between p-6 reveal-right spotlight-card">
+          <!-- Background stylized map representation -->
+          <div class="absolute inset-0 opacity-40 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+
+          <!-- Highway Map Simulation Overlay -->
+          <div class="relative z-10 flex items-center justify-between">
+            <div class="px-3.5 py-1.5 rounded-full bg-stone-950/80 border border-stone-700 text-xs text-stone-300 flex items-center gap-2 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+              <span>Mumbai - Goa Highway (NH 66) Intersection</span>
+            </div>
+            <a href="https://maps.google.com/?q=GONI+DA+DHABA+Palaspa+Panvel" target="_blank" rel="noopener noreferrer" class="text-xs text-amber-400 hover:underline flex items-center gap-1 font-semibold">
+              <span>View Full Route</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+
+          <!-- Center Dhaba Pin Representation -->
+          <div class="relative z-10 my-auto text-center py-10">
+            <div class="inline-flex flex-col items-center relative">
+              <!-- Radar Ping Rings -->
+              <div class="radar-ring-container">
+                <span class="radar-ring"></span>
+                <span class="radar-ring"></span>
+                <span class="radar-ring"></span>
+              </div>
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-red-600 text-white flex items-center justify-center shadow-2xl shadow-amber-500/50 animate-bounce relative z-10">
+                <i data-lucide="utensils" class="w-8 h-8"></i>
+              </div>
+              <div class="mt-3 px-4 py-2 rounded-xl bg-stone-950/90 border border-amber-500/40 text-stone-100 shadow-xl backdrop-blur-md relative z-10">
+                <h4 class="font-cinzel font-bold text-amber-400 text-base">GONI DA DHABA</h4>
+                <p class="text-xs text-stone-300">1, Mumbai - Goa Hwy, Palaspa, Panvel</p>
+                <div class="flex items-center justify-center gap-1 text-[11px] text-amber-400 font-bold mt-0.5">
+                  <div class="star-cascading stars-lit text-xs">
+                    <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                  </div>
+                  <span>4.5 (7,026 reviews)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highway Junction Route Markers with Flowing Dashed Road -->
+          <div class="relative z-10 space-y-3">
+            <div class="h-1.5 w-full rounded-full highway-dash-flow opacity-75"></div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="p-3 rounded-xl bg-stone-950/80 border border-stone-800 backdrop-blur-sm hover:border-amber-500/40 transition-colors">
+                <span class="text-stone-400 block text-[10px]">From Mumbai</span>
+                <span class="font-bold text-white">via Sion-Panvel</span>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-950/80 border border-amber-500/40 backdrop-blur-sm">
+                <span class="text-stone-400 block text-[10px]">Landmark</span>
+                <span class="font-bold text-amber-400">Palaspa Phata Toll</span>
+              </div>
+              <div class="p-3 rounded-xl bg-stone-950/80 border border-stone-800 backdrop-blur-sm hover:border-amber-500/40 transition-colors">
+                <span class="text-stone-400 block text-[10px]">Towards Goa</span>
+                <span class="font-bold text-white">NH 66 Corridor</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-amber-500/20 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-stone-800">
+        
+        <!-- Col 1: Brand Info (2 cols) -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-red-600 flex items-center justify-center text-white">
+              <span class="text-lg">🔥</span>
+            </div>
+            <span class="font-cinzel text-2xl font-bold tracking-wider text-amber-300">
+              GONI DA DHABA
+            </span>
+          </div>
+          <p class="font-playfair italic text-amber-400/90 text-sm font-semibold">
+            "Where India's Flavors Hit the Highway!"
+          </p>
+          <p class="text-stone-400 text-xs sm:text-sm leading-relaxed max-w-sm">
+            Authentic Punjabi & Local Gavran dhaba featuring royal tandoori dishes, coastal Agari seafood boils, live music evenings, and our signature hot Jalebi Rabdi.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="https://www.instagram.com/goni.da.dhaba/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-stone-900 hover:bg-amber-500 hover:text-black text-stone-300 border border-stone-800 flex items-center justify-center transition-all">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.facebook.com/kokanheartedgirl/posts/1017346257702403/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-stone-900 hover:bg-amber-500 hover:text-black text-stone-300 border border-stone-800 flex items-center justify-center transition-all">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.zomato.com/mumbai/goni-da-dhaba-old-panvel-navi-mumbai" target="_blank" rel="noopener noreferrer" aria-label="Zomato" class="w-9 h-9 rounded-full bg-stone-900 hover:bg-amber-500 hover:text-black text-stone-300 border border-stone-800 flex items-center justify-center transition-all font-bold text-xs">
+              Z
+            </a>
+            <a href="https://maps.google.com/?q=GONI+DA+DHABA+Palaspa+Panvel" target="_blank" rel="noopener noreferrer" aria-label="Google Maps" class="w-9 h-9 rounded-full bg-stone-900 hover:bg-amber-500 hover:text-black text-stone-300 border border-stone-800 flex items-center justify-center transition-all">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Quick Links</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-stone-400">
+            <li><a href="#hero" class="hover:text-amber-400 transition-colors">Home & 3D Stage</a></li>
+            <li><a href="#experience" class="hover:text-amber-400 transition-colors">Culinary Heritage</a></li>
+            <li><a href="#menu" class="hover:text-amber-400 transition-colors">Our Full Menu</a></li>
+            <li><a href="#vibe" class="hover:text-amber-400 transition-colors">Live Music & Events</a></li>
+            <li><a href="#reviews" class="hover:text-amber-400 transition-colors">Google Reviews (4.5★)</a></li>
+            <li><a href="#reservation" class="hover:text-amber-400 transition-colors">Book A Table</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Popular Dishes -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Famous Flavors</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-stone-400">
+            <li>Murgh Kakori Kebab</li>
+            <li>Agari Seafood Boil</li>
+            <li>Grilled Tandoori Chicken</li>
+            <li>Gavran Chicken Sukka</li>
+            <li>GDD Highway Handi</li>
+            <li>Hot Jalebi with Rabdi</li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Timings & Contact -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400">Visit Us</h4>
+          <div class="text-xs text-stone-400 space-y-1.5">
+            <p class="font-semibold text-stone-200">Palaspa Phata, Old Panvel</p>
+            <p>1, Mumbai-Goa Highway, Maharashtra 410221</p>
+            <p class="text-amber-400 font-bold pt-2">Direct: 099679 84804</p>
+            <p class="text-emerald-400 font-medium">Daily: 12:00 PM – 1:00 AM</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500">
+        <p>© 2026 Goni Da Dhaba. All rights reserved. Mumbai - Goa Highway, Panvel.</p>
+        <p class="flex items-center gap-1">
+          Made with authentic highway soul & flavors 🔥
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- PRE-ORDER / ESTIMATOR SLIDE-OVER DRAWER -->
+  <div id="cart-drawer-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-stone-950 border-l border-amber-500/20 z-50 p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300">
+    <div class="space-y-4">
+      <div class="flex items-center justify-between pb-4 border-b border-stone-800">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-cinzel text-lg font-bold text-white">Your Pre-Order Feast</h3>
+        </div>
+        <button id="close-cart-btn" class="p-2 rounded-lg text-stone-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="space-y-3 overflow-y-auto max-h-[50vh] pr-1">
+        <p class="text-xs text-stone-400 text-center py-10">Your pre-order tray is currently empty. Explore the menu and tap "+ Add" on your favorite dishes!</p>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-stone-800 space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-stone-400">Estimated Total:</span>
+        <span id="cart-total-price" class="text-lg font-bold text-amber-400">₹0</span>
+      </div>
+      <button id="send-cart-whatsapp" class="w-full py-3.5 rounded-xl font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 hover:from-amber-400 hover:to-amber-500 transition-all flex items-center justify-center gap-2">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>Send Pre-Order via WhatsApp</span>
+      </button>
+      <button id="clear-cart-btn" class="w-full py-2 text-xs text-stone-500 hover:text-stone-300">
+        Clear Tray
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="three-hero.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+

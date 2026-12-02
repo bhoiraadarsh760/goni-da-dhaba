@@ -1,0 +1,986 @@
+/* ==========================================================================
+   GONI DA DHABA - LUXURY HIGHWAY THEME STYLES & ANIMATION SYSTEM
+   ========================================================================== */
+
+:root {
+  --dhaba-gold: #F59E0B;
+  --dhaba-amber: #D97706;
+  --dhaba-flame: #EF4444;
+  --dhaba-dark: #08090C;
+  --dhaba-surface: #12141A;
+}
+
+/* Custom Smooth Scrolling & Selection */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2e38;
+  border-radius: 4px;
+  border: 2px solid #090a0d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+/* Base Body Enhancements */
+body {
+  background-color: #08090C;
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(217, 119, 6, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 100% 50%, rgba(239, 68, 68, 0.04) 0%, transparent 50%);
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* ==========================================
+   GLOBAL HIGHWAY SCROLL PROGRESS BAR
+   ========================================== */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #f59e0b);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.8), 0 0 4px rgba(239, 68, 68, 0.8);
+  z-index: 100;
+  pointer-events: none;
+  transition: width 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Background floating ember canvas */
+#dhaba-bg-embers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+/* Confetti canvas */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Subtle Animated Grain / Ambient Texture */
+.highway-banner {
+  background-size: 200% 200%;
+  animation: subtleGradient 15s ease infinite;
+}
+
+@keyframes subtleGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 3D WebGL Canvas Styling */
+#hero-webgl-canvas {
+  touch-action: none;
+  outline: none;
+}
+
+/* Menu Tab Buttons Styling */
+.menu-tab-btn {
+  background: rgba(255, 255, 255, 0.04);
+  color: #A8A29E;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-tab-btn:hover {
+  background: rgba(245, 158, 11, 0.12);
+  color: #FDE68A;
+  border-color: rgba(245, 158, 11, 0.4);
+  transform: translateY(-2px);
+}
+
+.menu-tab-btn.active {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #08090C;
+  border-color: #F59E0B;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+  transform: scale(1.03);
+}
+
+/* Glassmorphism Cards & Spotlight */
+.experience-card, .review-card, .menu-card, .spotlight-card {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience-card::before, .menu-card::before, .review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.6), transparent);
+  opacity: 0;
+  transform: scaleX(0.2);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.experience-card:hover::before, .menu-card:hover::before, .review-card:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Spotlight follow cursor on cards */
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -200px);
+  left: var(--mouse-x, -200px);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 65%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+/* Glow Pulses */
+@keyframes warmGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.18);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.32);
+  }
+}
+
+.tandoor-glow {
+  animation: warmGlow 4s ease-in-out infinite;
+}
+
+/* 3D Canvas Frame Breathing Glow */
+@keyframes canvasFrameGlow {
+  0%, 100% {
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(245, 158, 11, 0.15);
+    border-color: rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 15px 50px -5px rgba(245, 158, 11, 0.25), 0 0 45px rgba(239, 68, 68, 0.3);
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+}
+
+.canvas-frame-animated {
+  animation: canvasFrameGlow 5s ease-in-out infinite;
+}
+
+/* Dish Price Tag */
+.dish-price {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.05));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* Floating animation for decorative elements */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) rotate(-1.5deg);
+  }
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6s ease-in-out infinite;
+}
+
+/* Audio Wave Icon Animation */
+.audio-playing {
+  animation: pulseScale 1.2s infinite ease-in-out;
+}
+
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* ==========================================
+   SCROLL REVEAL SYSTEM (INTERSECTION OBSERVER)
+   ========================================== */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-init.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================
+   NAVBAR ACTIVE SPY & INTERACTION
+   ========================================== */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-link.active-nav, .nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link.active-nav {
+  color: #f59e0b !important;
+}
+
+/* ==========================================
+   HEADLINE SHIMMER & GRADIENT FLOW
+   ========================================== */
+.shimmer-headline {
+  background: linear-gradient(90deg, #fef3c7 0%, #f59e0b 25%, #ef4444 50%, #f59e0b 75%, #fef3c7 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: headlineShine 6s linear infinite;
+}
+
+@keyframes headlineShine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ==========================================
+   BUTTON SHEEN EFFECT (SWEEPING REFLECTION)
+   ========================================== */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -70%;
+  width: 50%;
+  height: 220%;
+  background: linear-gradient(
+    60deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: rotate(25deg);
+  animation: sheenSweep 4.5s infinite ease-in-out;
+}
+
+@keyframes sheenSweep {
+  0%, 65% { left: -70%; }
+  100% { left: 150%; }
+}
+
+/* ==========================================
+   FLOATING "+1" DISH PARTICLE ON CART ADD
+   ========================================== */
+.fly-plus-one {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 800;
+  color: #f59e0b;
+  font-size: 14px;
+  text-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+  animation: flyUpAndFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 60;
+}
+
+@keyframes flyUpAndFade {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0, -28px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, -50px) scale(1.5);
+  }
+}
+
+/* Cart badge bounce animation */
+.badge-bounce {
+  animation: badgeBounce 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes badgeBounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+
+/* Dish card entrance */
+@keyframes dishEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dish-entering {
+  animation: dishEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ==========================================
+   LIVE MUSIC EQUALIZER BARS (VIBE SECTION)
+   ========================================== */
+.sound-equalizer {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 22px;
+  padding: 0 4px;
+}
+
+.eq-bar {
+  width: 3.5px;
+  background: #f59e0b;
+  border-radius: 2px;
+  animation: eqBounce 1.2s ease-in-out infinite alternate;
+}
+
+.eq-bar:nth-child(1) { height: 35%; animation-delay: 0.1s; }
+.eq-bar:nth-child(2) { height: 75%; animation-delay: 0.35s; }
+.eq-bar:nth-child(3) { height: 100%; animation-delay: 0.55s; }
+.eq-bar:nth-child(4) { height: 55%; animation-delay: 0.2s; }
+.eq-bar:nth-child(5) { height: 85%; animation-delay: 0.45s; }
+.eq-bar:nth-child(6) { height: 40%; animation-delay: 0.65s; }
+
+.eq-live-active .eq-bar {
+  animation-duration: 0.55s !important;
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+@keyframes eqBounce {
+  0% { height: 20%; }
+  50% { height: 95%; }
+  100% { height: 35%; }
+}
+
+/* ==========================================
+   STAR RATING CASCADING ILLUMINATION
+   ========================================== */
+.star-cascading {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.star-cascading span {
+  display: inline-block;
+  opacity: 0.25;
+  transform: scale(0.75);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.star-cascading.stars-lit span {
+  opacity: 1;
+  transform: scale(1);
+  color: #fbbf24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.7);
+}
+
+.star-cascading.stars-lit span:nth-child(1) { transition-delay: 0.08s; }
+.star-cascading.stars-lit span:nth-child(2) { transition-delay: 0.16s; }
+.star-cascading.stars-lit span:nth-child(3) { transition-delay: 0.24s; }
+.star-cascading.stars-lit span:nth-child(4) { transition-delay: 0.32s; }
+.star-cascading.stars-lit span:nth-child(5) { transition-delay: 0.40s; }
+
+/* ==========================================
+   HIGHWAY RADAR PING (LOCATION SECTION)
+   ========================================== */
+.radar-ring-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 140px;
+  height: 140px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 158, 11, 0.6);
+  animation: radarExpand 2.8s cubic-bezier(0.1, 0.7, 0.1, 1) infinite;
+}
+
+.radar-ring:nth-child(2) { animation-delay: 0.9s; }
+.radar-ring:nth-child(3) { animation-delay: 1.8s; }
+
+@keyframes radarExpand {
+  0% {
+    width: 20px;
+    height: 20px;
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  100% {
+    width: 150px;
+    height: 150px;
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* Highway dashed flow animation */
+.highway-dash-flow {
+  background: repeating-linear-gradient(
+    90deg,
+    #f59e0b,
+    #f59e0b 14px,
+    transparent 14px,
+    transparent 28px
+  );
+  background-size: 56px 100%;
+  animation: trafficMove 1.4s linear infinite;
+}
+
+@keyframes trafficMove {
+  from { background-position: 0 0; }
+  to { background-position: 56px 0; }
+}
+
+/* ==========================================
+   BACK TO TOP FLOATING BUTTON
+   ========================================== */
+#back-to-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 22px rgba(245, 158, 11, 0.45);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(25px) scale(0.7);
+  transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+#back-to-top-btn:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.65);
+}
+
+/* ==========================================
+   STAT COUNTER GLOW POP
+   ========================================== */
+.stat-counter-glow {
+  transition: all 0.4s ease;
+}
+
+.stat-counter-glow.counted {
+  text-shadow: 0 0 18px rgba(245, 158, 11, 0.6);
+  animation: statPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes statPop {
+  0% { transform: scale(0.9); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   HERO SECTION ADVANCED ANIMATION & ATMOSPHERE SYSTEM
+   ========================================================================== */
+
+/* 1. Staggered Hero Entrance Keyframes */
+@keyframes heroFadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hero3DCardIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-10deg) scale(0.92) translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg) scale(1) translateY(0);
+  }
+}
+
+/* Hero Staggered Animation Classes */
+.hero-enter-badge {
+  animation: heroFadeSlideDown 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+}
+
+.hero-enter-title-1 {
+  animation: heroFadeSlideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-enter-title-2 {
+  animation: heroFadeScaleIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.hero-enter-subtitle {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.44s both;
+}
+
+.hero-enter-ticker {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.56s both;
+}
+
+.hero-enter-desc {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.68s both;
+}
+
+.hero-enter-trust {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+.hero-enter-cta {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.92s both;
+}
+
+.hero-enter-3d {
+  animation: hero3DCardIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.hero-enter-pills {
+  animation: heroFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.88s both;
+}
+
+.hero-enter-scroll {
+  animation: heroFadeSlideUp 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+}
+
+/* 2. Hero Background Atmospheric Ambient Animations */
+@keyframes heroOrbMorph1 {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translate(-48%, -54%) scale(1.15) rotate(35deg);
+    opacity: 0.95;
+  }
+  66% {
+    transform: translate(-52%, -46%) scale(0.92) rotate(-25deg);
+    opacity: 0.6;
+  }
+}
+
+@keyframes heroOrbMorph2 {
+  0%, 100% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.22) translate(20px, -18px);
+    opacity: 0.85;
+  }
+}
+
+.hero-orb-1 {
+  animation: heroOrbMorph1 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orb-2 {
+  animation: heroOrbMorph2 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Highway Traffic Light Streaks */
+.highway-light-stream {
+  position: absolute;
+  height: 2px;
+  border-radius: 9999px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.highway-stream-forward {
+  background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.85), #ffffff, rgba(245, 158, 11, 0.85), transparent);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.9), 0 0 4px #ffffff;
+  animation: streamForward 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.highway-stream-forward-2 {
+  background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.7), rgba(253, 230, 138, 0.95), transparent);
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.8);
+  animation: streamForward 9s cubic-bezier(0.4, 0, 0.2, 1) 2.8s infinite;
+}
+
+.highway-stream-reverse {
+  background: linear-gradient(270deg, transparent, rgba(239, 68, 68, 0.85), #ffa0a0, rgba(239, 68, 68, 0.85), transparent);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.9), 0 0 4px #ffa0a0;
+  animation: streamReverse 7.5s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite;
+}
+
+@keyframes streamForward {
+  0% {
+    left: -20%;
+    width: 60px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+    width: 220px;
+  }
+  60% {
+    opacity: 0.8;
+    width: 320px;
+  }
+  100% {
+    left: 120%;
+    width: 100px;
+    opacity: 0;
+  }
+}
+
+@keyframes streamReverse {
+  0% {
+    right: -20%;
+    width: 60px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+    width: 200px;
+  }
+  60% {
+    opacity: 0.75;
+    width: 280px;
+  }
+  100% {
+    right: 120%;
+    width: 80px;
+    opacity: 0;
+  }
+}
+
+/* 3. Floating Culinary Badges Around 3D Stage */
+.hero-float-badge {
+  position: absolute;
+  z-index: 25;
+  pointer-events: auto;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.hero-float-badge:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 12px 28px rgba(245, 158, 11, 0.4);
+  border-color: rgba(245, 158, 11, 0.7);
+}
+
+.hero-float-badge-1 {
+  top: -16px;
+  right: -12px;
+  animation: floatKeyframe1 5.8s ease-in-out infinite;
+}
+
+.hero-float-badge-2 {
+  bottom: 54px;
+  left: -24px;
+  animation: floatKeyframe2 6.8s ease-in-out 1s infinite;
+}
+
+@keyframes floatKeyframe1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+}
+
+@keyframes floatKeyframe2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(11px) rotate(-1.5deg);
+  }
+}
+
+/* 4. Fiery Title Glow Enhancement */
+.hero-title-dhaba {
+  text-shadow: 0 0 24px rgba(245, 158, 11, 0.4), 0 0 48px rgba(239, 68, 68, 0.2);
+  animation: dhabaFlameGlow 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes dhabaFlameGlow {
+  0% {
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.35), 0 0 40px rgba(239, 68, 68, 0.15);
+    filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.3));
+  }
+  100% {
+    text-shadow: 0 0 35px rgba(245, 158, 11, 0.65), 0 0 65px rgba(239, 68, 68, 0.4);
+    filter: drop-shadow(0 4px 16px rgba(239, 68, 68, 0.45));
+  }
+}
+
+/* 5. Subtitle Specialty Ticker Transition Animation */
+.ticker-slide-in {
+  animation: tickerIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ticker-slide-out {
+  animation: tickerOut 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tickerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tickerOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* 6. CTA Button Halo Glow Pulse */
+.hero-cta-halo {
+  position: relative;
+}
+
+.hero-cta-halo::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f59e0b, #ef4444, #f59e0b);
+  background-size: 200% 200%;
+  z-index: -1;
+  opacity: 0.6;
+  filter: blur(10px);
+  animation: ctaHaloGlow 3s ease infinite;
+  transition: opacity 0.3s ease;
+}
+
+.hero-cta-halo:hover::before {
+  opacity: 1;
+  filter: blur(14px);
+}
+
+@keyframes ctaHaloGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.55;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 0.85;
+  }
+}
+
+/* 7. Interactive 3D Card Hover Tilt */
+.hero-3d-card-interactive {
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+/* 8. Highway Dash Micro-Line */
+.highway-dash-accent {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(245, 158, 11, 0.6),
+    rgba(245, 158, 11, 0.6) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  background-size: 32px 100%;
+  animation: dashFlow 1.8s linear infinite;
+}
+
+@keyframes dashFlow {
+  from { background-position: 0 0; }
+  to { background-position: 32px 0; }
+}
+
+/* ==========================================
+   RESPONSIVE & ACCESSIBILITY
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-init, .reveal-left, .reveal-right, .reveal-scale,
+  .hero-enter-badge, .hero-enter-title-1, .hero-enter-title-2,
+  .hero-enter-subtitle, .hero-enter-ticker, .hero-enter-desc,
+  .hero-enter-trust, .hero-enter-cta, .hero-enter-3d,
+  .hero-enter-pills, .hero-enter-scroll, .hero-float-badge-1,
+  .hero-float-badge-2, .highway-light-stream, .hero-orb-1, .hero-orb-2 {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
